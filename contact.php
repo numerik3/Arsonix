@@ -46,12 +46,19 @@ $auj = date('Y-m-d');
 </section>
 
 <section class="bande formulaire" id="devis">
+  <?php if (STATIQUE): ?>
+  <p class="merci" id="merci" role="status" tabindex="-1" hidden>Votre demande est prête dans WhatsApp : appuyez sur « Envoyer » pour nous la transmettre. Notre équipe vous répondra sous 24 heures. <a id="lien-demande" target="_blank" rel="noopener">Ouvrir WhatsApp</a></p>
+  <noscript><p class="merci">Pour demander un devis, écrivez-nous à <?= e($config['email']) ?> ou sur WhatsApp.</p></noscript>
+  <?php else: ?>
   <p class="merci" id="merci" role="status" tabindex="-1"<?= $envoye ? '' : ' hidden' ?>>Merci, votre demande a bien été reçue. Notre équipe vous répondra sous 24 heures.</p>
+  <?php endif ?>
   <?php if (!$envoye): ?>
-  <form id="formulaire" method="post" action="contact.php#devis" enctype="multipart/form-data" data-max="<?= (int) $config['piece_jointe_mo'] ?>">
+  <form id="formulaire" method="post" action="contact.php#devis" enctype="multipart/form-data" data-max="<?= (int) $config['piece_jointe_mo'] ?>"<?= STATIQUE ? ' data-whatsapp="' . e(preg_replace('/\D/', '', $config['telephone'])) . '"' : '' ?>>
     <p class="erreur generale" id="general-erreur" role="alert"><?= e($erreurs['general'] ?? ($erreurs ? 'Vérifiez les champs signalés ci-dessous.' : '')) ?></p>
+    <?php if (!STATIQUE): ?>
     <input type="hidden" name="jeton" value="<?= e(jeton()) ?>">
     <div class="piege" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
+    <?php endif ?>
 
     <fieldset>
       <legend>Informations du client</legend>
@@ -94,12 +101,13 @@ $auj = date('Y-m-d');
         saisie('lieu', 'Lieu de l’événement', 'text', true, 'maxlength="200"');
         saisie('participants', 'Nombre de participants', 'number', true, 'min="1" max="9999999" inputmode="numeric"');
         saisie('langues', 'Langues souhaitées', 'text', false, 'maxlength="200"');
-        saisie('fichier', 'Joindre un fichier (PDF, Word ou image, ' . (int) $config['piece_jointe_mo'] . ' Mo max.)', 'file', false, 'accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp"');
-        saisie('message', 'Message complémentaire', 'textarea', false, 'maxlength="5000"');
+        if (!STATIQUE) saisie('fichier', 'Joindre un fichier (PDF, Word ou image, ' . (int) $config['piece_jointe_mo'] . ' Mo max.)', 'file', false, 'accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp"');
+        saisie('message', 'Message complémentaire', 'textarea', false, STATIQUE ? 'maxlength="1500"' : 'maxlength="5000"');
         ?>
       </div>
     </fieldset>
 
+    <?php if (STATIQUE): ?><p class="aide">Votre demande s’ouvrira dans WhatsApp, prête à envoyer. Vous pourrez y joindre un fichier.</p><?php endif ?>
     <p class="aide">Vos informations servent uniquement à répondre à votre demande. <a href="confidentialite.php">Politique de confidentialité</a></p>
     <button class="bouton envoyer" type="submit">ENVOYER MA DEMANDE DE DEVIS</button>
   </form>

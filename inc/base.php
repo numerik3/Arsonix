@@ -3,6 +3,13 @@
 date_default_timezone_set('Africa/Libreville');
 $config = require __DIR__ . '/config.php';
 $prestations = require __DIR__ . '/donnees.php';
+
+// Version GitHub Pages (sans PHP), générée par outils/exporter.php : le devis part par WhatsApp.
+define('STATIQUE', getenv('ARSONIX_STATIQUE') === '1');
+if (STATIQUE) {
+    $config['url'] = 'https://numerik3.github.io/Arsonix';
+    $config['hebergeur'] = 'GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis';
+}
 require __DIR__ . '/visuels.php';
 
 function e($texte): string

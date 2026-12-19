@@ -197,3 +197,4 @@ summary:focus-visible { outline-offset: -4px; }
   .entete .bouton { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+.merci:not([hidden]) + form, .merci:not([hidden]) ~ form { margin-top: 48px; }
