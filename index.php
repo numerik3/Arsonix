@@ -12,7 +12,7 @@ $expertise = [
 <section class="hero<?= photo('hero') ? ' avec-photo' : '' ?>">
   <?= visuel('hero', 'Salle de conférence équipée : pupitres à micro, écran et cabines d’interprétation') ?>
   <div class="hero-texte">
-    <h1>ARSONIX – Solutions professionnelles pour vos événements de haut niveau</h1>
+    <h1>ARSONIX – Solutions Pro pour vos événements de haut niveau</h1>
     <p>Spécialiste de la location d’équipements professionnels de conférence et d’interprétation simultanée.</p>
     <div class="actions">
       <a class="bouton" href="contact.php#devis">Demander un devis</a>
