@@ -1,4 +1,6 @@
 Options -Indexes
+# Sur un hébergement PHP, la version PHP passe avant les pages .html de GitHub
+DirectoryIndex index.php index.html
 AddDefaultCharset UTF-8
 
 # Taille de la pièce jointe (10 Mo) quand PHP tourne en module Apache ; sinon voir .user.ini
