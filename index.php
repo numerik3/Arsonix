@@ -16,7 +16,7 @@ $expertise = [
     <p>Spécialiste de la location d’équipements professionnels de conférence et d’interprétation simultanée.</p>
     <div class="actions">
       <a class="bouton" href="contact.php#devis">Demander un Devis</a>
-      <a class="bouton contour" href="prestations.php">Découvrir nos prestations</a>
+      <a class="bouton contour" href="prestations.php">Découvrir nos Prestations</a>
     </div>
   </div>
 </section>
