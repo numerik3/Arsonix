@@ -42,7 +42,7 @@ $expertise = [
 <section class="bande signature">
   <img src="assets/img/logo.png" width="300" height="300" alt="Logo ARSONIX, location d'équipements de conférence" loading="lazy">
   <div>
-    <p>ARSONIX — Votre partenaire événementiel de A à Z.</p>
+    <p>ARSONIX — Votre partenaire événementiel clé en main.</p>
     <a class="bouton" href="contact.php#devis">Demander un devis</a>
   </div>
 </section>
