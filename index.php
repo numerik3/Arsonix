@@ -33,7 +33,7 @@ $expertise = [
 <section class="bande bordeaux engagement">
   <h2>Notre engagement</h2>
   <ul>
-    <li><?= icone('qualite') ?>Qualité</li>
+    <li><?= icone('qualite') ?>Flexibilité</li>
     <li><?= icone('fiabilite') ?>Fiabilité</li>
     <li><?= icone('pro') ?>Professionnalisme</li>
   </ul>
