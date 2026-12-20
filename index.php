@@ -3,7 +3,7 @@ require __DIR__ . '/inc/base.php';
 entete('index', 'ARSONIX – Location équipements de conférence et interprétation', 'ARSONIX, spécialiste de la location d’équipements de conférence BOSCH et de l’interprétation simultanée à Libreville, en provinces et à l’international.');
 $expertise = [
     ['micro', 'Équipements BOSCH et systèmes de conférence filaires et sans fil.'],
-    ['langues', 'Interprètes professionnels à Libreville, en provinces et à l’international.'],
+    ['langues', 'Interprètes de haut niveau à Libreville, en provinces et à l’international.'],
     ['projecteur', 'Sonorisation, vidéoprojection et enregistrement audiovisuel.'],
     ['calendrier', 'Organisation et logistique événementielles.'],
     ['outils', 'Installation et assistance technique.'],
